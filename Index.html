@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaldoSmart Pro</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>SaldoSmart</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" onclick="showView('dashboard')">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </li>
+                <li onclick="showView('transactions')">
+                    <i class="fas fa-list"></i> Transações
+                </li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            
+            <section id="dashboard-view" class="view active">
+                <header>
+                    <h1>Visão Geral</h1>
+                    <p>Resumo financeiro do mês</p>
+                </header>
+
+                <div class="cards-container">
+                    <div class="card income">
+                        <h3><i class="fas fa-arrow-up"></i> Entradas</h3>
+                        <p id="dash-income">R$ 0,00</p>
+                    </div>
+                    <div class="card expense">
+                        <h3><i class="fas fa-arrow-down"></i> Saídas</h3>
+                        <p id="dash-expense">R$ 0,00</p>
+                    </div>
+                    <div class="card total">
+                        <h3><i class="fas fa-wallet"></i> Saldo</h3>
+                        <p id="dash-balance">R$ 0,00</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Gastos por Categoria</h3>
+                    <div class="chart-box">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="transactions-view" class="view" style="display: none;">
+                <header>
+                    <h1>Minhas Transações</h1>
+                    <button class="btn-primary" onclick="toggleForm()">+ Nova Transação</button>
+                </header>
+
+                <div id="transaction-form-container" class="hidden">
+                    <form id="form">
+                        <div class="form-row">
+                            <input type="text" id="description" placeholder="Descrição" required>
+                            <input type="number" id="amount" placeholder="Valor" step="0.01" required>
+                        </div>
+                        <div class="form-row">
+                            <input type="date" id="date" required>
+                            <select id="type">
+                                <option value="EXPENSE">Saída</option>
+                                <option value="INCOME">Entrada</option>
+                            </select>
+                            <select id="category" required>
+                                <option value="" disabled selected>Categoria...</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-save">Salvar</button>
+                    </form>
+                </div>
+
+                <div class="recent-transactions">
+                    <h3>Histórico</h3>
+                    <ul id="list" class="list">
+                        </ul>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
